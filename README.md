@@ -8,6 +8,16 @@ ChristOS is a lightweight Debian 13 live desktop for Scripture, study, and every
 - [Published alpha releases](https://github.com/thediamondsaint/ChristOS/releases)
 - [Artwork and image prompts](docs/art/PROMPTS.md)
 
+## Run in Hyper-V
+
+Run the script from an elevated PowerShell on a Hyper-V host. It verifies the alpha ISO, creates a Generation 2 VM with 2 GiB RAM and a 5 GiB virtual disk, and boots the live session from the virtual DVD. The 5 GiB disk starts empty.
+
+```powershell
+.\scripts\New-ChristOSHyperV.ps1 -Start
+```
+
+Open **ChristOS Alpha** in Hyper-V Manager to connect to the console.
+
 ## Included
 
 - IceWM, PCManFM, XTerm, NetworkManager, and PipeWire.
