@@ -37,6 +37,8 @@ sed 's/Start \^installer/\^Install ChristOS/' "$templates/syslinux_common/instal
     > config/bootloaders/syslinux_common/install_text.cfg
 sed "s/menuentry 'Install' /menuentry 'Install ChristOS' /g" "$templates/grub-pc/install_text.cfg" \
     > config/bootloaders/grub-pc/install_text.cfg
+sed "s/Start installer/Install ChristOS/" "$templates/grub-pc/install_start_text.cfg" \
+    > config/bootloaders/grub-pc/install_start_text.cfg
 cp "$templates/grub-pc/config.cfg" config/bootloaders/grub-pc/config.cfg
 printf '\nset timeout=5\n' >> config/bootloaders/grub-pc/config.cfg
 

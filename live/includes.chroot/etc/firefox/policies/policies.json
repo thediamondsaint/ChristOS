@@ -18,6 +18,10 @@
       "Enabled": false,
       "Locked": true
     },
+    "DisableSecurityBypass": {
+      "InvalidCertificate": true,
+      "SafeBrowsing": true
+    },
     "ExtensionSettings": {
       "*": {"installation_mode": "blocked"}
     }
