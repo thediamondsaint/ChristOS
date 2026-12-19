@@ -1,4 +1,5 @@
 linux-image-amd64
+hyperv-daemons
 systemd-sysv
 live-boot
 live-config
@@ -15,12 +16,15 @@ xinit
 x11-xserver-utils
 libgl1-mesa-dri
 icewm
+conky-std
 pcmanfm
 xterm
 adwaita-icon-theme
 fonts-dejavu-core
 firefox-esr
 network-manager
+nftables
+tinyproxy
 iproute2
 wpasupplicant
 network-manager-gnome

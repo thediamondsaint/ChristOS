@@ -1,0 +1,13 @@
+#!/bin/sh
+# The release includes the passage text, so this works without a network.
+verses=/usr/local/share/christos/daily-verses.tsv
+day=$(date +%j)
+awk -F '\t' -v day="$day" '
+    NF >= 2 { ref[n] = $1; verse[n++] = $2 }
+    END {
+        if (n == 0) exit 1
+        current = (day - 1) % n
+        print verse[current]
+        print "— " ref[current] " · WEB"
+    }
+' "$verses" | fold -s -w 42

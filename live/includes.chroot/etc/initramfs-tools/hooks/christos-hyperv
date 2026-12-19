@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+case "${1:-}" in
+    prereqs) exit 0 ;;
+esac
+. /usr/share/initramfs-tools/hook-functions
+manual_add_modules hv_vmbus
+manual_add_modules hv_storvsc
+manual_add_modules hv_netvsc
+manual_add_modules hid_hyperv
+manual_add_modules hyperv_keyboard

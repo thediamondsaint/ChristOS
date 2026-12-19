@@ -3,3 +3,4 @@ export XDG_CURRENT_DESKTOP=ICEWM
 lxpolkit &
 nm-applet &
 pcmanfm --desktop --profile=christos &
+conky --config "$HOME/.config/conky/christos.conf" &

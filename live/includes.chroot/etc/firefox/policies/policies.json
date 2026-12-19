@@ -8,16 +8,18 @@
       "URL": "file:///usr/local/share/christos/scripture/index.html",
       "StartPage": "homepage"
     },
-    "WebsiteFilter": {
-      "Block": [
-        "*://*.pornhub.com/*",
-        "*://*.xvideos.com/*",
-        "*://*.xnxx.com/*",
-        "*://*.draftkings.com/*",
-        "*://*.fanduel.com/*",
-        "*://christos-block-test.invalid/*"
-      ],
-      "Exceptions": []
+    "Proxy": {
+      "Mode": "manual",
+      "Locked": true,
+      "HTTPProxy": "127.0.0.1:8888",
+      "UseHTTPProxyForAllProtocols": true
+    },
+    "DNSOverHTTPS": {
+      "Enabled": false,
+      "Locked": true
+    },
+    "ExtensionSettings": {
+      "*": {"installation_mode": "blocked"}
     }
   }
 }
