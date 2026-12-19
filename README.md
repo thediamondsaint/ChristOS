@@ -22,7 +22,7 @@ From a Debian 13 amd64 environment, install the build tools and run the build. T
 
 ```sh
 sudo apt-get update
-sudo apt-get install ca-certificates live-build debootstrap python3
+sudo apt-get install ca-certificates live-build debootstrap python3 wget
 sudo bash build/build-iso.sh
 cd output && sha256sum -c SHA256SUMS
 ```

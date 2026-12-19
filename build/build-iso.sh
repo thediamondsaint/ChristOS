@@ -15,6 +15,7 @@ lb config --mode debian --distribution trixie --architecture amd64 \
     --binary-image iso-hybrid --bootloaders "syslinux,grub-efi" \
     --archive-areas "main non-free-firmware" --firmware-chroot false \
     --apt-recommends false --apt-source-archives false \
+    --debootstrap-options "--include=ca-certificates" \
     --mirror-bootstrap https://deb.debian.org/debian \
     --mirror-chroot https://deb.debian.org/debian \
     --mirror-chroot-security https://security.debian.org/debian-security \

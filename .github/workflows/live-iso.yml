@@ -27,7 +27,7 @@ jobs:
       - name: Build with Debian 13 live-build
         run: |
           docker run --rm --privileged --volume "$PWD:/src" --workdir /src debian:trixie-slim \
-            bash -ec 'apt-get update && apt-get install -y --no-install-recommends ca-certificates debootstrap live-build python3 && bash build/build-iso.sh'
+            bash -ec 'apt-get update && apt-get install -y --no-install-recommends ca-certificates debootstrap live-build python3 wget && bash build/build-iso.sh'
       - name: Save build log on failure
         if: failure()
         uses: actions/upload-artifact@v7
