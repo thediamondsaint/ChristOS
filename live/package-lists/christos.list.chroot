@@ -3,6 +3,8 @@ systemd-sysv
 live-boot
 live-config
 live-config-systemd
+user-setup
+keyboard-configuration
 locales
 sudo
 dbus-user-session
@@ -19,8 +21,10 @@ adwaita-icon-theme
 fonts-dejavu-core
 firefox-esr
 network-manager
+iproute2
 wpasupplicant
 network-manager-gnome
+polkitd
 lxpolkit
 firmware-iwlwifi
 firmware-realtek
