@@ -24,6 +24,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Exercise the approved-domain proxy and firewall
+        run: |
+          docker run --rm --cap-add NET_ADMIN --volume "$PWD:/src:ro" --workdir /src debian:trixie-slim \
+            bash -ec 'apt-get update && apt-get install -y --no-install-recommends ca-certificates curl nftables tinyproxy && sh build/check-web-policy.sh'
       - name: Build with Debian 13 live-build
         run: |
           docker run --rm --privileged --volume "$PWD:/src" --workdir /src debian:trixie-slim \
@@ -48,14 +52,18 @@ jobs:
       - name: Check BIOS and UEFI boots
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends qemu-system-x86 ovmf tesseract-ocr tesseract-ocr-eng
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf tesseract-ocr tesseract-ocr-eng xorriso cpio
           python3 build/boot-test.py output/christos-alpha-amd64.iso output
+      - name: Install to a 5 GiB UEFI disk and boot the installed system
+        run: python3 build/install-test.py output/christos-alpha-amd64.iso output
       - name: Save boot captures
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: christos-boot-captures
-          path: output/boot-*.ppm
+          path: |
+            output/boot-*.ppm
+            output/*-serial.log
           if-no-files-found: ignore
 
   prerelease:
@@ -79,5 +87,5 @@ jobs:
           else
             gh release create "$GITHUB_REF_NAME" christos-alpha-amd64.iso SHA256SUMS packages.txt \
               --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "ChristOS $GITHUB_REF_NAME" \
-              --notes "Experimental amd64 live image for USB and virtual-machine testing. BIOS and UEFI were tested in QEMU. Disk installation and persistence are outside this alpha."
+              --notes "Experimental amd64 live and install image for USB and virtual machines. Live BIOS and UEFI boots and a 5 GiB UEFI disk installation were tested in QEMU. The desktop includes Scripture Margins, a daily verse, and approved-list web access."
           fi

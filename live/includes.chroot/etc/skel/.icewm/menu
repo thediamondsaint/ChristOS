@@ -3,6 +3,7 @@ prog "Scripture" /usr/share/pixmaps/christos-scripture.png christos-scripture
 separator
 prog "Files" /usr/share/pixmaps/christos-files.png pcmanfm
 prog "Browser" firefox-esr firefox-esr
+prog "Web settings" - firefox-esr file:///usr/local/share/christos/scripture/web-settings.html
 prog "Terminal" utilities-terminal xterm
 separator
 prog "Wallpapers" preferences-desktop-wallpaper pcmanfm --desktop-pref --profile=christos

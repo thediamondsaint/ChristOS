@@ -10,3 +10,4 @@ manual_add_modules hv_storvsc
 manual_add_modules hv_netvsc
 manual_add_modules hid_hyperv
 manual_add_modules hyperv_keyboard
+manual_add_modules hyperv_drm

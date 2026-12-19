@@ -1,0 +1,3 @@
+# NetworkManager manages the wired and wireless interfaces.
+auto lo
+iface lo inet loopback
