@@ -1,0 +1,2 @@
+#!/bin/sh
+exec firefox-esr "https://margins-bible-study.saint-belmont.workers.dev/"

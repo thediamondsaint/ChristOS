@@ -1,0 +1,11 @@
+TaskBarAtTop=0
+TaskBarShowClock=1
+TaskBarShowStartMenu=1
+TaskBarShowWorkspaces=0
+TaskBarShowMailboxStatus=0
+TaskBarShowCPUStatus=0
+TaskBarShowNetStatus=0
+TaskBarShowShowDesktopButton=0
+TaskBarShowWindowListMenu=0
+ShowThemesMenu=0
+WorkspaceNames="ChristOS"

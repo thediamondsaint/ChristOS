@@ -1,0 +1,15 @@
+# ChristOS concept artwork
+
+Generated with the built-in imagegen tool. The first two concepts are bundled as desktop wallpapers. The third is a design mockup.
+
+## Crown After the Storm
+
+Use case: stylized-concept. Original widescreen 16:9 ChristOS wallpaper, title of concept is Crown After the Storm, no visible text. Reverent Christian cinematic illustration of the risen Jesus as a victorious king, on a weathered ridge in the right half, Middle Eastern man with dark hair, beard, warm solemn expression, luminous ivory robes over grounded dark steel-toned outer mantle, no helmet, no weapon in his hands. A handful of winged angels appear in far clouds as small silhouettes, majestic rather than frightening. Lightning illuminates storm over an American Appalachian-looking landscape, muted navy, antique bronze, restrained crimson trim, touches of warm dawn gold, strong masculine composition with dignity. Keep left third and bottom edge quiet and dark blue for the desktop icons. Rich painterly photoreal textures, cinematic atmospheric perspective, sharp subject. No lettering, flag, logos, watermarks, violence or gore.
+
+## Watch on the Ridge
+
+Use case: stylized-concept. Original widescreen 16:9 ChristOS wallpaper, title of concept is Watch on the Ridge, no visible text. Reverent Christian cinematic key art depicting a modern interpretation of a warrior angel standing watch over a mountain pass, weathered bronze and steel armor with a small plain cross engraved on breastplate, massive natural ivory wings, face visible, sword sheathed. A lightning fork strikes clouds far behind, white stone and distant wooded ridges suggest the American Appalachians, dark navy, muted burgundy, sandstone cream and antique brass colors, gritty but ultimately hopeful, no combat or gore. Position the angel on the right with dark calm left third and bottom for desktop UI. High quality contemporary cinematic matte painting. No words, logos or watermarks.
+
+## Desktop concept
+
+Use case: ui-mockup. Original widescreen 16:9 operating system desktop concept, screenshot straight-on full bleed, designed for ChristOS a Baptist Christian and American patriotic personal Linux distro. Early 2000s desktop software simplicity and density, with original visual identity: square-corner four-pixel raised frames in dark midnight blue and parchment, antique brass Latin cross on a navy shield, thin muted red accents, legible sans serif compact text, no translucent glass. A simple 34px navy bottom panel with original parchment-labeled ChristOS menu button, short list of open windows, small time. Four spaced conventional desktop shortcuts at left named exactly 'Scripture', 'Files', 'Browser', 'Terminal'. One modest open window left-center named 'Scripture', parchment interior with book and chapter selector and title 'Romans 8'. The wallpaper behind shows Jesus on a ridge to the right and distant angels rising over a storm with cool blue lightning. Text is crisp and minimal. Original desktop composition distinct from Microsoft Windows, no Windows logos, no stock imagery, no green hill, no trademark details, no external scene or monitor bezel.

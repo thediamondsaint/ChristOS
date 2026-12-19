@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Margins
+Exec=christos-margins
+Icon=christos
+Terminal=false
+Categories=Education;

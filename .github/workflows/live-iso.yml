@@ -1,0 +1,83 @@
+name: Build ChristOS Live ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/live-iso.yml"
+      - "build/**"
+      - "live/**"
+      - "vendor/**"
+      - "docs/art/*.jpg"
+      - "docs/christos.svg"
+    tags: ["v*-alpha.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build with Debian 13 live-build
+        run: |
+          docker run --rm --privileged --volume "$PWD:/src" --workdir /src debian:trixie-slim \
+            bash -ec 'apt-get update && apt-get install -y --no-install-recommends ca-certificates debootstrap live-build python3 && bash build/build-iso.sh'
+      - name: Save build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: christos-build-log
+          path: output/build.log
+          if-no-files-found: ignore
+      - name: Save ISO, checksum and package manifest
+        uses: actions/upload-artifact@v7
+        with:
+          name: christos-alpha-amd64
+          path: |
+            output/christos-alpha-amd64.iso
+            output/SHA256SUMS
+            output/packages.txt
+          compression-level: 0
+          if-no-files-found: error
+      - name: Check BIOS and UEFI boots
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 ovmf tesseract-ocr tesseract-ocr-eng
+          python3 build/boot-test.py output/christos-alpha-amd64.iso output
+      - name: Save boot captures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: christos-boot-captures
+          path: output/boot-*.ppm
+          if-no-files-found: ignore
+
+  prerelease:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: christos-alpha-amd64
+      - name: Publish alpha assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          sha256sum -c SHA256SUMS
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" christos-alpha-amd64.iso SHA256SUMS packages.txt --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$GITHUB_REF_NAME" christos-alpha-amd64.iso SHA256SUMS packages.txt \
+              --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "ChristOS $GITHUB_REF_NAME" \
+              --notes "Experimental amd64 live image for USB and virtual-machine testing. BIOS and UEFI were tested in QEMU. Disk installation and persistence are outside this alpha."
+          fi

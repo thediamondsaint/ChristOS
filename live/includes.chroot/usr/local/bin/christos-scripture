@@ -1,0 +1,2 @@
+#!/bin/sh
+exec firefox-esr "file:///usr/local/share/christos/scripture/index.html"

@@ -1,0 +1,8 @@
+prog "Margins" christos christos-margins
+prog "Scripture" accessories-text-editor christos-scripture
+separator
+prog "Files" system-file-manager pcmanfm
+prog "Browser" firefox-esr firefox-esr
+prog "Terminal" utilities-terminal xterm
+separator
+prog "Wallpapers" preferences-desktop-wallpaper pcmanfm --desktop-pref --profile=christos

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ChristOS is a lightweight Debian live desktop for Scripture, study, and focused work. Explore the public alpha.">
+  <meta name="theme-color" content="#0d1927">
+  <title>ChristOS · Live Alpha</title>
+  <link rel="icon" href="christos.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="christos.svg" alt="" width="36" height="36"> ChristOS</a>
+    <nav aria-label="Main navigation">
+      <a href="#desktop">Desktop</a>
+      <a href="#artwork">Artwork</a>
+      <a href="#alpha">Alpha</a>
+      <a href="https://github.com/thediamondsaint/ChristOS">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-content">
+        <p class="caption alpha-tag">Public alpha · Debian 13</p>
+        <h1>Faith at the center.</h1>
+        <p class="hero-copy">ChristOS is a lightweight Linux desktop for Scripture, study, and focused work. Its design draws on Baptist Bible study, American heritage, and the plainspoken utility of early desktop PCs.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/thediamondsaint/ChristOS/releases">Alpha releases <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#desktop">Explore the desktop</a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap desktop" id="desktop">
+      <div class="section-intro">
+        <p class="caption">The desktop</p>
+        <h2>Simple by design.</h2>
+        <p>A compact taskbar, a short app menu, and a handful of shortcuts. A navy, brass, and parchment palette ties the desktop to the original artwork.</p>
+      </div>
+      <figure class="concept">
+        <div class="titlebar"><img src="christos.svg" alt="" width="18" height="18"> ChristOS desktop concept</div>
+        <img src="art/desktop-concept.jpg" alt="Desktop concept with a navy taskbar, parchment Scripture window, and an illustration of Christ against a storm" width="1672" height="941" loading="lazy">
+        <figcaption>Design mockup · The installed desktop uses IceWM.</figcaption>
+      </figure>
+      <div class="features">
+        <article><h3>Scripture offline</h3><p>Read all 66 books of the World English Bible Protestant Edition without internet access. Open Margins from the desktop for KJV study, notes, and cross-references.</p></article>
+        <article><h3>Web boundaries</h3><p>Firefox ESR blocks a starter list of adult and gambling domains and shows a policy notice. The list is editable in the build source.</p></article>
+        <article><h3>A small Debian core</h3><p>Debian 13 stable, IceWM, a file manager, and a short list of essentials. Boot the live image on a 64-bit PC or in a virtual machine.</p></article>
+      </div>
+    </section>
+    <section class="gallery-section" id="artwork">
+      <div class="wrap">
+        <p class="caption">Original artwork</p>
+        <h2>From storm to dawn.</h2>
+        <div class="gallery">
+          <figure><a href="art/crown-after-the-storm.jpg"><img src="art/crown-after-the-storm.jpg" alt="Christ on a ridge with distant angels and lightning" width="1672" height="941" loading="lazy"></a><figcaption>Crown After the Storm <span>Default wallpaper</span></figcaption></figure>
+          <figure><a href="art/watch-on-the-ridge.jpg"><img src="art/watch-on-the-ridge.jpg" alt="Armored guardian angel watching over a mountain pass" width="1672" height="941" loading="lazy"></a><figcaption>Watch on the Ridge <span>Alternate wallpaper</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section class="wrap alpha" id="alpha">
+      <div>
+        <p class="caption">Release status</p>
+        <h2>ChristOS is in alpha.</h2>
+      </div>
+      <div>
+        <p>The preview is a live session for USB or virtual-machine testing. The alpha has no disk installer. Changes reset after reboot, and physical hardware compatibility is still being tested.</p>
+        <p>Published ISO builds include a SHA-256 checksum and package manifest. If you try a build, share your PC or virtual machine model and what happened at boot.</p>
+        <p class="alpha-links"><a href="https://github.com/thediamondsaint/ChristOS/releases">See published builds ↗</a> <a href="https://github.com/thediamondsaint/ChristOS/issues">Report an issue ↗</a></p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="./"><img src="christos.svg" alt="" width="26" height="26"> ChristOS</a><a href="https://github.com/thediamondsaint/ChristOS">Source on GitHub ↗</a></div></footer>
+</body>
+</html>

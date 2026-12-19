@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  --navy: #0d1927;
+  --paper: #f5ead3;
+  --muted: #b9bfba;
+  --brass: #d9b57b;
+  --line: #5f503e;
+  color: var(--paper);
+  background: var(--navy);
+  font: 16px/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: var(--brass); }
+a:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
+img { display: block; max-width: 100%; }
+.wrap { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
+.top { min-height: 64px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: .7rem max(1.5rem, calc((100% - 72rem) / 2)); border-bottom: 1px solid var(--line); gap: .5rem 1.5rem; background: #111f2f; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; font-family: Georgia, serif; font-size: 1.35rem; font-weight: 700; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .88rem; }
+nav a, footer a { text-decoration: none; }
+.hero { min-height: clamp(30rem, 49vw, 43rem); display: grid; align-items: center; background: linear-gradient(90deg, #0b1623 3%, #0d1927cc 39%, #0d19271a 80%), linear-gradient(0deg, #0d1927, transparent 28%), url("art/crown-after-the-storm.jpg") center 38% / cover; }
+.hero-content { padding-block: 3rem; }
+.caption { margin: 0 0 .7rem; color: var(--brass); font-size: .77rem; font-weight: 750; text-transform: uppercase; letter-spacing: .17em; }
+.alpha-tag { border-left: 2px solid #b45453; padding-left: .7rem; }
+h1, h2 { font: bold 1em/1.02 Georgia, serif; letter-spacing: -.035em; margin: 0; }
+h1 { font-size: clamp(3rem, 7vw, 6.6rem); max-width: 10ch; }
+h2 { font-size: clamp(2.35rem, 4.9vw, 4.25rem); }
+.hero-copy { font-size: clamp(1rem, 2vw, 1.19rem); max-width: 32rem; color: #e8dfcf; }
+.actions, .alpha-links { display: flex; flex-wrap: wrap; gap: .7rem 1rem; margin-top: 1.55rem; }
+.button { font-size: .92rem; font-weight: 700; text-decoration: none; padding: .67rem 1.05rem; border: 1px solid var(--brass); }
+.button span { margin-left: .32rem; }
+.primary { color: #142133; background: var(--brass); }
+.primary:hover { color: #142133; background: #efcf96; }
+.secondary { background: #142538dc; }
+.desktop { padding-block: 4rem; }
+.section-intro { max-width: 40rem; margin-bottom: 1.5rem; }
+.section-intro p:last-child, .features p, .alpha p:not(.caption) { color: var(--muted); }
+figure { margin: 0; }
+.concept { width: min(62rem, 100%); border: 1px solid var(--line); background: #17283a; }
+.titlebar { display: flex; gap: .55rem; align-items: center; padding: .42rem .7rem; color: var(--paper); background: #1f3a55; font-size: .8rem; font-weight: 700; border-bottom: 1px solid var(--line); }
+.concept > img, .gallery img { width: 100%; height: auto; }
+figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem; padding: .62rem .82rem; font-size: .87rem; }
+figcaption span { color: var(--muted); }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+.features article { border-top: 1px solid var(--line); padding-top: .75rem; }
+h3 { font: bold 1.3rem/1.3 Georgia, serif; margin: 0; }
+.features p { margin-bottom: 0; }
+.gallery-section { border-block: 1px solid #26394a; background: #111f2f; padding-block: 4rem; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.5rem; }
+.gallery figure { border: 1px solid var(--line); }
+.alpha { padding-block: 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2.5rem; }
+.alpha p:first-child { margin-top: 0; }
+.alpha-links a { color: var(--brass); }
+footer { background: #111f2f; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; }
+footer .brand { font-size: 1.1rem; }
+footer a:last-child { font-size: .85rem; }
+@media (max-width: 46rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .top { padding-inline: 1rem; }
+  .hero { background-position: center, center, 68% center; background-image: linear-gradient(90deg, #0b1623ed, #0d19276e), linear-gradient(0deg, #0d1927, transparent 38%), url("art/crown-after-the-storm.jpg"); }
+  .features, .gallery, .alpha { grid-template-columns: 1fr; }
+  .desktop, .gallery-section, .alpha { padding-block: 2.5rem; }
+}

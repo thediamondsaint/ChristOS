@@ -1,0 +1,3 @@
+prog "Margins" christos christos-margins
+prog "Scripture" accessories-text-editor christos-scripture
+prog "Files" system-file-manager pcmanfm

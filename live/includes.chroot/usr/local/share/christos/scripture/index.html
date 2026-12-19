@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Scripture · ChristOS</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="verses.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <header>
+    <div><strong>ChristOS</strong> <span>Scripture</span></div>
+    <a href="https://margins-bible-study.saint-belmont.workers.dev/">Open Margins <small>online</small></a>
+  </header>
+  <main>
+    <p class="edition">World English Bible · Protestant Edition</p>
+    <form aria-label="Choose a passage">
+      <label>Book <select id="book"></select></label>
+      <label>Chapter <select id="chapter"></select></label>
+      <button id="previous" type="button">Previous</button>
+      <button id="next" type="button">Next</button>
+    </form>
+    <article aria-labelledby="passage-title">
+      <h1 id="passage-title">Scripture</h1>
+      <div id="passage"></div>
+    </article>
+    <noscript>Enable JavaScript to read the Bible included with ChristOS.</noscript>
+  </main>
+</body>
+</html>

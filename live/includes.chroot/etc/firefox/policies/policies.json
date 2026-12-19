@@ -1,0 +1,23 @@
+{
+  "policies": {
+    "DisableFirefoxStudies": true,
+    "DisableTelemetry": true,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "Homepage": {
+      "URL": "file:///usr/local/share/christos/scripture/index.html",
+      "StartPage": "homepage"
+    },
+    "WebsiteFilter": {
+      "Block": [
+        "*://*.pornhub.com/*",
+        "*://*.xvideos.com/*",
+        "*://*.xnxx.com/*",
+        "*://*.draftkings.com/*",
+        "*://*.fanduel.com/*",
+        "*://christos-block-test.invalid/*"
+      ],
+      "Exceptions": []
+    }
+  }
+}

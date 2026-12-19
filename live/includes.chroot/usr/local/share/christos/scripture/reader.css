@@ -1,0 +1,16 @@
+:root { color: #192b3d; background: #f5eedf; font: 17px/1.6 system-ui, sans-serif; }
+body { margin: 0; }
+header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding: .65rem 1.25rem; background: #14263b; color: #fff5df; border-bottom: 3px solid #a97746; }
+header span { margin-inline-start: .75rem; color: #e2d5bc; }
+header a { color: #ffe2a8; }
+header small { margin-inline-start: .2rem; }
+main { max-width: 43rem; padding: 1rem 1.25rem 3rem; margin: auto; }
+.edition { color: #5c503e; margin: .35rem 0 1rem; }
+form { display: flex; gap: .75rem; align-items: end; flex-wrap: wrap; padding: .7rem; background: #e7deca; border: 1px solid #b8a688; }
+label { display: grid; gap: .13rem; font-size: .88rem; }
+select, button { border: 1px solid #7e6c55; border-radius: 0; padding: .38rem .55rem; color: inherit; background: #fff9ed; font: inherit; }
+button { font-size: .88rem; }
+button:disabled { opacity: .65; }
+h1 { font: 700 2.3rem/1.2 Georgia, serif; margin-bottom: .8rem; }
+article p { font: 1.18rem/1.75 Georgia, serif; margin: .45rem 0; }
+sup { font: 700 .68em system-ui, sans-serif; color: #795032; margin-right: .35rem; }

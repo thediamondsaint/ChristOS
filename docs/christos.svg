@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ChristOS">
+  <path fill="#14263b" stroke="#c9a66a" stroke-width="2.5" d="M32 3 57 12v19c0 15-9 23-25 30C16 54 7 46 7 31V12Z"/>
+  <path fill="#9b4245" d="M15 37h11v4H16Zm23 0h11l-1 4H38Z"/>
+  <path fill="#f2d79d" d="M29 13h6v11h12v6H35v21h-6V30H17v-6h12Z"/>
+</svg>
