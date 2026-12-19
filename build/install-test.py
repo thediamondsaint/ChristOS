@@ -99,7 +99,28 @@ d-i preseed/late_command string cp /target/usr/local/share/christos/debian.list 
         "-append", "auto=true priority=critical console=ttyS0,115200n8 DEBIAN_FRONTEND=text TERM=dumb",
         "-no-reboot",
     ]) as (machine, _):
-        machine.wait(timeout=840)
+        offset = 0
+        deadline = time.monotonic() + 840
+        while machine.poll() is None:
+            if time.monotonic() >= deadline:
+                raise TimeoutError(f"The installer did not finish. See {serial}.")
+            if serial.exists():
+                with serial.open("rb") as log:
+                    log.seek(offset)
+                    latest = log.read().decode(errors="replace")
+                    offset = log.tell()
+                latest = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", latest)
+                milestones = [
+                    line.strip() for line in latest.splitlines()
+                    if any(phrase in line for phrase in (
+                        "Partition disks", "Select a disk", "Installing the base",
+                        "live-installer", "Install the GRUB", "Finish the installation",
+                        "CHRISTOS_INSTALL_COMPLETE",
+                    ))
+                ]
+                for milestone in dict.fromkeys(milestones[-5:]):
+                    print(milestone, flush=True)
+            time.sleep(5)
     if "CHRISTOS_INSTALL_COMPLETE" not in serial.read_text(errors="replace"):
         raise RuntimeError(f"The installer did not complete. See {serial}.")
     print("Installed ChristOS to a 5 GiB virtual disk", flush=True)

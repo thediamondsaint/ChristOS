@@ -3,7 +3,7 @@ param(
     [string]$IsoPath = (Join-Path $PSScriptRoot '..\output\christos-installable-amd64.iso'),
     [string]$VmPath = (Join-Path $env:LOCALAPPDATA 'ChristOS\Hyper-V'),
     [ValidatePattern('^v\d+\.\d+\.\d+-alpha\.\d+$')]
-    [string]$ReleaseTag = 'v0.2.0-alpha.1',
+    [string]$ReleaseTag = 'v0.2.0-alpha.2',
     [switch]$BootDisk,
     [switch]$Start
 )

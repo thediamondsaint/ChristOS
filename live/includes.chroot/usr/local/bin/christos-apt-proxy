@@ -1,0 +1,7 @@
+#!/bin/sh
+if [ -d /run/christos-proxy ]; then
+    printf '%s\n' 'http://127.0.0.1:8888/'
+else
+    # No proxy service runs inside the image builder or the offline installer.
+    printf '%s\n' DIRECT
+fi
