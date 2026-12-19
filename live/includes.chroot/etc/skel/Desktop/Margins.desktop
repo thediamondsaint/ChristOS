@@ -2,6 +2,6 @@
 Type=Application
 Name=Margins
 Exec=christos-margins
-Icon=christos
+Icon=/usr/share/pixmaps/christos-margins.png
 Terminal=false
 Categories=Education;

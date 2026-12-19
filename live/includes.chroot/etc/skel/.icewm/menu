@@ -1,7 +1,7 @@
-prog "Margins" christos christos-margins
-prog "Scripture" accessories-text-editor christos-scripture
+prog "Margins" /usr/share/pixmaps/christos-margins.png christos-margins
+prog "Scripture" /usr/share/pixmaps/christos-scripture.png christos-scripture
 separator
-prog "Files" system-file-manager pcmanfm
+prog "Files" /usr/share/pixmaps/christos-files.png pcmanfm
 prog "Browser" firefox-esr firefox-esr
 prog "Terminal" utilities-terminal xterm
 separator

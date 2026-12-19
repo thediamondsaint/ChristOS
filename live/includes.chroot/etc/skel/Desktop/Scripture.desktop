@@ -2,6 +2,6 @@
 Type=Application
 Name=Scripture
 Exec=christos-scripture
-Icon=accessories-text-editor
+Icon=/usr/share/pixmaps/christos-scripture.png
 Terminal=false
 Categories=Education;

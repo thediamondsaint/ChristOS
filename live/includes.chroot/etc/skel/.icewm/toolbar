@@ -1,3 +1,3 @@
-prog "Margins" christos christos-margins
-prog "Scripture" accessories-text-editor christos-scripture
-prog "Files" system-file-manager pcmanfm
+prog "Margins" /usr/share/pixmaps/christos-margins.png christos-margins
+prog "Scripture" /usr/share/pixmaps/christos-scripture.png christos-scripture
+prog "Files" /usr/share/pixmaps/christos-files.png pcmanfm

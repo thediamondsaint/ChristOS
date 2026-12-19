@@ -2,6 +2,6 @@
 Type=Application
 Name=Files
 Exec=pcmanfm
-Icon=system-file-manager
+Icon=/usr/share/pixmaps/christos-files.png
 Terminal=false
 Categories=System;

@@ -24,12 +24,43 @@ def command(connection, name, arguments=None):
             return reply["return"]
 
 
+def read_shortcuts(capture, crop):
+    with capture.open("rb") as image:
+        magic = image.readline().strip()
+        width, height = map(int, image.readline().split())
+        maximum = image.readline().strip()
+        pixels = image.read()
+    if (magic, maximum, len(pixels)) != (b"P6", b"255", width * height * 3):
+        raise ValueError("Unsupported QEMU screenshot format")
+
+    # PCManFM draws the shortcuts in the first column. Isolate their pale
+    # labels from the darker, colored icons and wallpaper before OCR.
+    column = min(120, width)
+    rows = min(450, height)
+    scale = 3
+    bitmap = bytearray()
+    for row in range(rows):
+        line = bytearray()
+        for offset in range(row * width * 3, (row * width + column) * 3, 3):
+            red, green, blue = pixels[offset:offset + 3]
+            white = min(red, green, blue) > 150 and max(red, green, blue) - min(red, green, blue) < 45
+            line.extend(bytes([0 if white else 255]) * scale)
+        bitmap.extend(line * scale)
+    crop.write_bytes(f"P5\n{column * scale} {rows * scale}\n255\n".encode() + bitmap)
+    result = subprocess.run(
+        ["tesseract", str(crop), "stdout", "--psm", "11"],
+        text=True, capture_output=True, check=True,
+    )
+    return result.stdout.casefold()
+
+
 def boot(image, capture, firmware):
     with TemporaryDirectory(prefix="christos-boot-") as temporary:
         scratch = Path(temporary)
         monitor = scratch / "qmp"
         args = [
             "qemu-system-x86_64", "-m", "2048", "-smp", "2", "-vga", "std",
+            "-accel", "kvm", "-accel", "tcg",
             "-display", "none", "-boot", "d", "-cdrom", str(image),
             "-nic", "none", "-qmp", f"unix:{monitor},server=on,wait=off",
         ]
@@ -54,17 +85,18 @@ def boot(image, capture, firmware):
                     with client.makefile("rwb") as connection:
                         connection.readline()
                         command(connection, "qmp_capabilities")
+                        recognized = ""
                         while time.monotonic() < deadline:
                             command(connection, "screendump", {"filename": str(capture)})
-                            result = subprocess.run(
-                                ["tesseract", str(capture), "stdout", "--psm", "11"],
-                                text=True, capture_output=True,
-                            ).stdout.casefold()
-                            if "scripture" in result and "margins" in result:
+                            recognized = read_shortcuts(capture, scratch / "shortcuts.pgm")
+                            if "scripture" in recognized and "margins" in recognized:
                                 print(f"{firmware}: ChristOS desktop reached", flush=True)
                                 return
                             time.sleep(5)
-                raise RuntimeError(f"{firmware}: desktop did not appear in {capture}")
+                raise RuntimeError(
+                    f"{firmware}: desktop shortcuts were not recognized in {capture}. "
+                    f"OCR result: {recognized!r}"
+                )
             finally:
                 if machine.poll() is None:
                     machine.terminate()
