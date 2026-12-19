@@ -27,6 +27,15 @@ lb config --mode debian --distribution trixie --architecture amd64 \
     --iso-volume "CHRISTOS_ALPHA" --image-name christos --checksums sha256
 
 cp -a "$project/live/." config/
+mkdir -p config/bootloaders/{isolinux,syslinux_common,grub-pc}
+templates=/usr/share/live/build/bootloaders
+sed -E 's/^timeout .*/timeout 50/' "$templates/isolinux/isolinux.cfg" \
+    > config/bootloaders/isolinux/isolinux.cfg
+sed 's/Boot menu/ChristOS Live Alpha/' "$templates/syslinux_common/menu.cfg" \
+    > config/bootloaders/syslinux_common/menu.cfg
+cp "$templates/grub-pc/config.cfg" config/bootloaders/grub-pc/config.cfg
+printf '\nset timeout=5\n' >> config/bootloaders/grub-pc/config.cfg
+
 root=config/includes.chroot
 share=$root/usr/local/share/christos
 install -m 644 "$project/docs/art/crown-after-the-storm.jpg" "$share/wallpapers/"
